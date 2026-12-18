@@ -1,0 +1,14 @@
+{
+  "name": "Deck Família Marques De Lima",
+  "short_name": "Deck Família",
+  "description": "Aplicação web de Realidade Aumentada: escaneie as 3 cartas juntas, libere a Camila e a Diana e jogue 3 minigames para completar a coleção.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d1c",
+  "theme_color": "#0a0f1e",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

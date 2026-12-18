@@ -1,5 +1,9 @@
 # 🃏 Deck Família Marques De Lima
 
+<p align="center">
+  <img src="assets/og-banner.jpg" alt="Banner Deck Família Marques De Lima" width="100%">
+</p>
+
 Aplicação web **mobile-first** de realidade aumentada feita como presente de família: três cartas físicas (Samantha, Alice e Arthur) precisam ser escaneadas **juntas**, simbolizando o trabalho em equipe, para liberar as cartas da **Camila** e da **Diana**. Ao liberar, o nome do deck ganha o "Marques", e três minigames em sequência destravam o restante da coleção de pets e cartas super lendárias.
 
 <p align="center">
@@ -90,7 +94,9 @@ Em [`js/config.js`](js/config.js) é possível ajustar:
 ## 📂 Estrutura
 
 ```
-index.html            # estrutura das telas
+index.html            # estrutura das telas e metatags Open Graph/PWA
+manifest.webmanifest  # manifesto web app (ícones ao salvar na tela inicial)
+assets/               # favicon SVG/PNG, apple-touch-icon e banner de compartilhamento
 css/style.css         # identidade visual, cartas holográficas, animações
 js/config.js          # configuração geral e dos minigames
 js/core.js            # storage, áudio, partículas, sprites, carta holográfica
@@ -104,5 +110,3 @@ docs/                 # capturas de tela
 ## ⚠️ Observação
 
 O escaneamento por câmera é uma **heurística por cor dominante** (verde, roxo e dourado das cartas), não um reconhecimento de imagem. Ajuste as faixas em `scan.camera.colors` conforme a iluminação e a impressão das cartas.
-</parameter>
-</invoke>
