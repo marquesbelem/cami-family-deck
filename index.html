@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f1e">
+  <title>Deck Família Marques De Lima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bgfx"></canvas>`n  <canvas id="fx"></canvas>
+
+  <header class="topbar">
+    <h1 class="title" id="title" aria-label="Deck Família De Lima"></h1>
+    <div class="chips">
+      <span class="chip" id="levelChip">NV 0</span>
+      <button class="chip btn-ghost" id="soundBtn" aria-label="Som">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ESCANEAR -->
+    <section id="view-scan" class="view active">
+      <div class="viewport" id="viewport">
+        <video id="cam" playsinline muted autoplay class="hidden"></video>
+        <div class="vp-placeholder" id="camPlaceholder">
+          <div class="vp-ring"></div>
+          <p class="px">REALIDADE AUMENTADA</p>
+          <p class="muted">Posicione as três cartas <b>juntas</b> diante da câmera para invocar a próxima carta.</p>
+          <button class="btn" id="camBtn">📷 Ativar câmera</button>
+          <p class="err hidden" id="camErr"></p>
+        </div>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="laser hidden" id="laser"></div>
+        <div class="slots" id="slots">
+          <div class="slot" data-id="samantha" style="--c:#34d399"><img src="cards/samantha-back.jpg" alt=""><span>SAMANTHA</span></div>
+          <div class="slot" data-id="alice" style="--c:#c084fc"><img src="cards/alice-back.jpg" alt=""><span>ALICE</span></div>
+          <div class="slot" data-id="arthur" style="--c:#fbbf24"><img src="cards/arthur-back.jpg" alt=""><span>ARTHUR</span></div>
+        </div>
+        <div class="hold hidden" id="holdBar"><i></i></div>
+      </div>
+
+      <form class="panel code" id="codeForm" autocomplete="off">
+        <label for="codeInput" class="px sm">CÓDIGO DAS CARTAS (SIMULAR ESCANEAMENTO)</label>
+        <div class="row">
+          <input id="codeInput" placeholder="ex.: SAM ALI ART" autocapitalize="characters" spellcheck="false">
+          <button class="btn" type="submit">Escanear</button>
+        </div>
+        <p class="muted small" id="codeHint"></p>
+        <p class="msg" id="codeMsg"></p>
+      </form>
+
+      <div class="panel done hidden" id="scanDone">
+        <p class="px sm">✦ DECK LIBERADO ✦</p>
+        <p class="muted">Camila e Diana fazem parte da família. Os minigames estão disponíveis!</p>
+        <div class="row">
+          <button class="btn" id="goPlay">Jogar</button>
+          <button class="btn alt" id="replayReveal">Rever revelação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DECK -->
+    <section id="view-deck" class="view">
+      <div class="deck-head">
+        <h2 class="px">MEU DECK</h2>
+        <span class="chip" id="deckCount">0/18</span>
+      </div>
+      <div class="bar"><i id="deckBar"></i></div>
+      <div id="pendingBanner" class="banner hidden"></div>
+      <div class="grid" id="deckGrid"></div>
+    </section>
+
+    <!-- JOGAR -->
+    <section id="view-play" class="view">
+      <div class="panel lockpanel hidden" id="playLocked">
+        <div class="lock-big">🔒</div>
+        <p class="px sm">MINIGAMES BLOQUEADOS</p>
+        <p class="muted">Escaneie as três cartas juntas — Samantha, Alice e Arthur — para liberar a Camila e a Diana e abrir os jogos.</p>
+      </div>
+      <div id="playBody">
+        <div class="panel">
+          <p class="px sm center">FASES</p>
+          <div class="stages" id="stages"></div>
+          <button class="btn big" id="playBtn">▶ JOGAR</button>
+        </div>
+        <div class="panel">
+          <p class="px sm">PRÓXIMA CARTA</p>
+          <div class="next" id="nextCard"></div>
+        </div>
+        <div class="panel">
+          <p class="px sm">RECORDES</p>
+          <div class="records" id="records"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-view="scan"><span>📷</span>Escanear</button>
+    <button class="tab" data-view="deck"><span>🃏</span>Deck<b class="dot hidden" id="deckDot"></b></button>
+    <button class="tab" data-view="play"><span>🎮</span>Jogar</button>
+  </nav>
+
+  <!-- Revelação -->
+  <div id="reveal" class="overlay hidden"></div>
+
+  <!-- Visualizador de carta -->
+  <div id="viewer" class="overlay hidden">
+    <canvas class="rv-rays" id="viewerRays"></canvas>
+    <button class="close" id="viewerClose" aria-label="Fechar">✕</button>
+    <div class="viewer-card" id="viewerCard"></div>
+    <p class="px viewer-name" id="viewerName"></p>
+    <div class="viewer-nav">
+      <button class="btn alt" id="vPrev">◀</button>
+      <button class="btn" id="vFlip">↻ Virar</button>
+      <button class="btn alt" id="vNext">▶</button>
+    </div>
+  </div>
+
+  <!-- Minigame -->
+  <div id="game" class="overlay hidden">
+    <div class="g-hud">
+      <img class="g-face" id="gFace" alt="">
+      <div class="g-info">
+        <div class="g-name px" id="gName"></div>
+        <div class="g-bar"><i id="gBar"></i><span id="gBarTxt"></span></div>
+      </div>
+      <div class="g-lives" id="gLives"></div>
+      <button class="close inline" id="gQuit" aria-label="Sair">✕</button>
+    </div>
+    <div class="g-stage">
+      <canvas id="gCanvas"></canvas>
+      <div class="g-modal hidden" id="gModal"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/game-samantha.js"></script>
+  <script src="js/game-alice.js"></script>
+  <script src="js/game-arthur.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
