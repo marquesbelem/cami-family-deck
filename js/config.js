@@ -26,14 +26,15 @@ window.DECK_CONFIG = {
     // Detecção por câmera (heurística por cor dominante de cada carta).
     camera: {
       enabled: true,
-      holdMs: 1200,            // tempo que as 3 cores precisam ficar visíveis
-      minFraction: 0.03,       // fração mínima de pixels da cor no quadro (0-1)
+      holdMs: 900,             // tempo que as 3 cartas precisam ficar ativas
+      minFraction: 0.025,      // fração mínima de pixels da cor no quadro (0-1)
       intervalMs: 150,         // intervalo entre análises
       // faixas de matiz (0-360), saturação e brilho mínimos de cada carta
+      // calibradas para leitura real de cartas impressas pela câmera
       colors: {
-        samantha: { hue: [95, 170], sat: 0.35, val: 0.20 },  // verde
-        alice: { hue: [255, 300], sat: 0.25, val: 0.35 },  // roxo
-        arthur: { hue: [38, 55], sat: 0.55, val: 0.55 }   // dourado
+        samantha: { hue: [88, 172], sat: 0.18, val: 0.16 }, // verde esmeralda
+        alice: { hue: [245, 325], sat: 0.16, val: 0.18 }, // roxo / lilás
+        arthur: { hue: [18, 58], sat: 0.22, val: 0.28 }  // dourado / âmbar
       }
     }
   },

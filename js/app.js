@@ -104,13 +104,20 @@
     const err = $('#camErr');
     try {
       await DK.Scanner.start($('#cam'), (present) => {
-        STAGES.forEach((id) => { camPresent[id] = present[id]; });
+        const now = performance.now();
+        STAGES.forEach((id) => {
+          camPresent[id] = present[id];
+          if (present[id]) {
+            if (now - lit[id] >= CFG.scan.togetherWindowMs) Audio.sfx('scan');
+            lit[id] = now;
+          }
+        });
         paintSlots();
-        const all = STAGES.every((id) => present[id]);
+        const all = STAGES.every((id) => now - lit[id] < CFG.scan.togetherWindowMs);
         const bar = $('#holdBar');
         if (all && !busy && !Store.state.revealDone) {
-          if (!holdStart) holdStart = performance.now();
-          const f = clamp((performance.now() - holdStart) / CFG.scan.camera.holdMs, 0, 1);
+          if (!holdStart) holdStart = now;
+          const f = clamp((now - holdStart) / CFG.scan.camera.holdMs, 0, 1);
           bar.classList.remove('hidden'); bar.firstElementChild.style.width = f * 100 + '%';
           if (f >= 1) { holdStart = 0; bar.classList.add('hidden'); register(STAGES); }
         } else { holdStart = 0; bar.classList.add('hidden'); }
